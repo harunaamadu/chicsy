@@ -39,13 +39,13 @@ export function NewsletterForm() {
 
   if (coupon) {
     return (
-      <p role="status" className="text-sm">
+      <code role="status" className="text-sm font-mono tabular-nums">
         You're in! Use code{" "}
-        <span className="rounded bg-gold px-2 py-0.5 font-semibold text-gold-foreground">
+        <span className="rounded bg-primary px-2 py-0.5 font-semibold text-primary-foreground">
           {coupon}
         </span>{" "}
         at checkout.
-      </p>
+      </code>
     );
   }
 
@@ -58,13 +58,13 @@ export function NewsletterForm() {
           placeholder="Enter your email"
           aria-label="Email address"
           aria-invalid={!!errors.email}
-          className="h-11 border-white/20 bg-white/10 text-brand-foreground placeholder:text-brand-foreground/50"
+          className="h-11 bg-white/60 caret-primary"
           {...register("email")}
         />
         <Button
           type="submit"
           disabled={pending}
-          className="h-11 bg-gold px-6 text-gold-foreground hover:bg-gold/90"
+          className="h-11 px-6"
         >
           {pending ? "Subscribing..." : "Subscribe"}
         </Button>

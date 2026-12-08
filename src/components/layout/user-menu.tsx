@@ -48,7 +48,7 @@ export function UserMenu({ user }: UserMenuProps) {
       >
         <Avatar className="size-8">
           {user.image && <AvatarImage src={user.image} alt={user.name ?? "Account"} />}
-          <AvatarFallback className="bg-brand text-xs text-brand-foreground">
+          <AvatarFallback className="bg-primary text-xs text-primary-foreground">
             {initial}
           </AvatarFallback>
         </Avatar>

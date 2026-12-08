@@ -34,7 +34,7 @@ export function SocialLinks({ className }: { className?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${siteConfig.properName} on ${label}`}
-              className="grid size-9 place-items-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-gold-foreground"
+              className="grid size-9 place-items-center rounded-full bg-white/30 supports-backdrop-filter:backdrop-blur transition-colors duration-500 hover:bg-background hover:text-foreground"
             >
               <Icon className="size-4" aria-hidden />
             </a>

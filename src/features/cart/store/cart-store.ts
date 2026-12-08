@@ -3,10 +3,11 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import { siteConfig } from "@/config/site-config";
 
-import type { CartItem, CartItemInput } from "../types";
+import type { AppliedCoupon, CartItem, CartItemInput } from "../types";
 
 type CartState = {
   items: CartItem[];
+  coupon: AppliedCoupon | null;
 };
 
 type CartActions = {
@@ -17,6 +18,8 @@ type CartActions = {
   decrement: (variantId: string) => void;
   setItems: (items: CartItem[]) => void; // e.g. after merging with the DB cart
   clear: () => void;
+  applyCoupon: (coupon: AppliedCoupon) => void;
+  removeCoupon: () => void;
 };
 
 export type CartStore = CartState & CartActions;
@@ -30,10 +33,13 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set) => ({
       items: [],
+      coupon: null,
 
       addItem: ({ quantity = 1, ...item }) =>
         set((state) => {
-          const existing = state.items.find((i) => i.variantId === item.variantId);
+          const existing = state.items.find(
+            (i) => i.variantId === item.variantId,
+          );
 
           if (existing) {
             return {
@@ -83,21 +89,26 @@ export const useCartStore = create<CartStore>()(
         set((state) => ({
           items: state.items
             .map((i) =>
-              i.variantId === variantId ? { ...i, quantity: i.quantity - 1 } : i,
+              i.variantId === variantId
+                ? { ...i, quantity: i.quantity - 1 }
+                : i,
             )
             .filter((i) => i.quantity > 0),
         })),
 
+      applyCoupon: (coupon) => set({ coupon }),
+      removeCoupon: () => set({ coupon: null }),
+
       setItems: (items) => set({ items }),
 
-      clear: () => set({ items: [] }),
+      clear: () => set({ items: [], coupon: null }),
     }),
     {
       name: "chicsy-cart",
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // rehydrated in <StoreHydration />
-      partialize: (state) => ({ items: state.items }),
+      partialize: (state) => ({ items: state.items, coupon: state.coupon }),
     },
   ),
 );
@@ -113,3 +124,5 @@ export const selectCartSubtotal = (s: CartStore) =>
   s.items.reduce((total, i) => total + i.price * i.quantity, 0);
 
 export const selectCartItems = (s: CartStore) => s.items;
+
+export const selectCartCoupon = (s: CartStore) => s.coupon;

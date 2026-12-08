@@ -1,8 +1,12 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
-import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
+import { StoreSyncGate } from "@/components/providers/store-sync-gate";
+import { CartDrawer } from "@/features/cart/components/cart-drawer";
+import { QuickViewDialog } from "@/features/products/components/quick-view-dialog";
 
 export default function StorefrontLayout({
   children,
@@ -10,11 +14,23 @@ export default function StorefrontLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen">
+    <>
       <AnnouncementBar />
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer />
-    </div>
+
+      {/* Room for the fixed bottom nav on phones */}
+      <div className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <Footer />
+      </div>
+
+      <CartDrawer />
+      <QuickViewDialog />
+      <MobileBottomNav />
+
+      <Suspense fallback={null}>
+        <StoreSyncGate />
+      </Suspense>
+    </>
   );
 }

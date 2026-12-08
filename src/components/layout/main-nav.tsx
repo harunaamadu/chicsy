@@ -35,7 +35,7 @@ const topLevel =
   "h-auto bg-transparent p-0 text-[13px] font-medium text-foreground/70 transition-colors hover:bg-transparent hover:text-foreground focus:bg-transparent focus:text-foreground data-[state=open]:bg-transparent data-[state=open]:text-foreground";
 
 const activeStyle =
-  "text-foreground underline decoration-gold decoration-2 underline-offset-8";
+  "text-foreground underline underline-offset-8";
 
 function NavList({ isActive }: { isActive: (item: NavItem) => boolean }) {
   return (

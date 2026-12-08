@@ -22,7 +22,7 @@ export default function SignUpPage({ searchParams }: Props) {
   return (
     <div className="space-y-6">
       <div className="space-y-1 text-center">
-        <h1 className="font-heading text-3xl">Create your account</h1>
+        <h1 className="font-semibold text-3xl">Create your account</h1>
         <p className="text-sm text-muted-foreground">
           Sign up and get {siteConfig.welcomeOffer.discountPercent}% off your
           first order.

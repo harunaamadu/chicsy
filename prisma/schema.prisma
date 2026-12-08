@@ -53,6 +53,11 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum CouponType {
+  PERCENT
+  FIXED
+}
+
 // ═════════════════════════════════════════════
 // Auth (Auth.js)
 // ═════════════════════════════════════════════
@@ -353,6 +358,22 @@ model Review {
 
   @@unique([userId, productId]) // one review per user per product
   @@index([productId, status, createdAt])
+}
+
+model Coupon {
+  id             String     @id @default(cuid())
+  code           String     @unique // always stored UPPERCASE
+  type           CouponType
+  value          Int // PERCENT: 1-100 · FIXED: minor units (cents)
+  minOrder       Int? // minimum subtotal, minor units
+  maxDiscount    Int? // cap for percentage codes, minor units
+  firstOrderOnly Boolean    @default(false)
+  isActive       Boolean    @default(true)
+  startsAt       DateTime?
+  expiresAt      DateTime?
+  usageLimit     Int?
+  usedCount      Int        @default(0)
+  createdAt      DateTime   @default(now())
 }
 
 model NewsletterSubscriber {

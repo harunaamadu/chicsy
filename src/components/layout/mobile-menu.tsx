@@ -38,7 +38,7 @@ export function MobileMenu() {
 
       <SheetContent side="left" className="w-72 p-0">
         <SheetHeader className="border-b p-4">
-          <SheetTitle className="font-heading text-xl">
+          <SheetTitle className="font-semibold text-xl">
             {siteConfig.properName}.
           </SheetTitle>
         </SheetHeader>

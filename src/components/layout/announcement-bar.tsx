@@ -31,7 +31,7 @@ export function AnnouncementBar() {
   };
 
   return (
-    <div className="bg-brand text-brand-foreground">
+    <div className="bg-primary text-primary-foreground">
       <div className="mx-auto grid h-11 w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 text-xs sm:px-6 lg:px-8">
         {/* Support phone */}
         <a
@@ -42,15 +42,15 @@ export function AnnouncementBar() {
         </a>
 
         {/* Promo */}
-        <p className="col-start-2 text-center md:col-start-2">
+        <p className="col-start-2 text-center md:col-start-2 text-pretty">
           Sign up and{" "}
-          <strong className="font-semibold">
+          <strong className="font-semibold text-primary-foreground">
             GET {welcomeOffer.discountPercent}% OFF
           </strong>{" "}
-          for your first order.{" "}
+          <span className="hidden min-[420px]:inline">for your first order</span>.
           <Link
             href={announcement.cta.href}
-            className="font-medium text-gold underline underline-offset-2"
+            className="font-medium underline underline-offset-2"
           >
             {announcement.cta.label}
           </Link>

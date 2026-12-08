@@ -155,17 +155,28 @@ export const mobileBottomNav: NavItem[] = [
   { label: "Account", href: "/account", icon: User },
 ];
 
-/** Category rail on the home page */
-export const categories = [
-  { label: "T-Shirts", slug: "t-shirts", image: "/images/categories/t-shirts.png" },
-  { label: "Shirts", slug: "shirts", image: "/images/categories/shirts.png" },
-  { label: "Pants", slug: "pants", image: "/images/categories/pants.png" },
-  { label: "Denim", slug: "denim", image: "/images/categories/denim.png" },
-  { label: "Hoodies", slug: "hoodies", image: "/images/categories/hoodies.png" },
-  { label: "Jackets", slug: "jackets", image: "/images/categories/jackets.png" },
-  { label: "Accessories", slug: "accessories", image: "/images/categories/accessories.png" },
-  { label: "Shoes", slug: "shoes", image: "/images/categories/shoes.png" },
+const EASE = [0.16, 1, 0.3, 1]; // cubic-bezier easing for motion
+
+import { cloudinaryUrl } from "@/lib/cloudinary";
+// https://res.cloudinary.com/dqylma6u3/image/upload/v1796591202/download_ndhc0q.jpg
+const categoryData = [
+  { label: "T-Shirts", slug: "t-shirts", path: "v1796591202/download_akbbmt.jpg" },
+  { label: "Shirts", slug: "shirts", path: "v1796590566/download_ewxddj.jpg" },
+  { label: "Pants", slug: "pants", path: "v1796590632/download_tfbnu1.jpg" },
+  { label: "Denim", slug: "denim", path: "v1796590678/download_rwpcxk.jpg" },
+  { label: "Hoodies", slug: "hoodies", path: "v1796590802/download_m1purz.jpg" },
+  { label: "Jackets", slug: "jackets", path: "v1796591202/download_ndhc0q.jpg" },
+  { label: "Accessories", slug: "accessories", path: "v1796590810/download_shyx9e.jpg" },
+  { label: "Shoes", slug: "shoes", path: "v1796590872/download_eti9lm.jpg" },
 ] as const;
+
+/** Category rail on the home page */
+export const categories = categoryData.map(({ label, slug, path }) => ({
+  label,
+  slug,
+  image: cloudinaryUrl(path),
+}));
+
 
 /** Footer link groups */
 export const footerNav: { title: string; links: NavItem[] }[] = [
@@ -184,12 +195,14 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "Contact Us", href: "/contact" },
       { label: "Shipping & Returns", href: "/shipping-returns" },
       { label: "Size Guide", href: "/size-guide" },
+      { label: "Policies", href: "/policies" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About Us", href: "/about" },
+      { label: "Careers", href: "/careers" },
       { label: "Styling Guides", href: "/guides" },
       { label: "Build Your Outfit", href: "/build-your-outfit" },
     ],
@@ -200,6 +213,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "My Account", href: "/account" },
       { label: "Orders", href: "/account/orders" },
       { label: "Wishlist", href: "/wishlist" },
+      { label: "Admin", href: "/admin/dashboard" },
     ],
   },
 ];

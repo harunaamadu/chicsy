@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 
 export const fontHeading = localFont({
   src: "../assets/fonts/xanthousy.otf",
-  variable: "--font-heading",
+  variable: "--font-logo",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });

@@ -32,7 +32,7 @@ export function Logo({ className }: { className?: string }) {
           className="overflow-visible"
         >
           <div className="w-full h-full flex items-center justify-start">
-            <span className="font-heading text-6xl font-normal tracking-tight text-foreground transition-all duration-700 group-hover/logo:brightness-30">
+            <span className="font-logo text-6xl font-normal tracking-tight text-foreground transition-all duration-700 group-hover/logo:brightness-30">
               {siteConfig.properName}.
             </span>
           </div>

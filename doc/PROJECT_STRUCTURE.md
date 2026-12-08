@@ -617,7 +617,7 @@ Notes:
 @theme {
   /* Brand */
   --color-brand: oklch(...);
-  --color-brand-foreground: oklch(...);
+  --color-primary: oklch(...);
   --color-accent: oklch(...);          /* e.g. the golden CTA colour from the product page */
   --color-surface: oklch(...);         /* soft beige/grey card backgrounds */
 

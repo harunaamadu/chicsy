@@ -16,7 +16,7 @@ type Props = { searchParams: Promise<{ callbackUrl?: string }> };
 export default function SignInPage({ searchParams }: Props) {
   return (
     <div className="space-y-6">
-      <h1 className="text-center font-heading text-3xl">Welcome back</h1>
+      <h1 className="text-center font-semibold text-3xl">Welcome back</h1>
 
       <Suspense fallback={<AuthFormSkeleton fields={2} />}>
         <SignInContent searchParams={searchParams} />
